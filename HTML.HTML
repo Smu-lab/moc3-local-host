@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاطعة ثرونز | الموقع الرسمي</title>
+    <link rel="icon" type="image/png" href="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --dark-bg: #0b0b0b;
+            --card-bg: rgba(22, 22, 22, 0.8);
+            --accent: #222;
+            --rare-red: #ff3333;
+            --admin-blue: #007bff; 
+            --success-green: #2ecc71;
+        }
+
+        /* تأثير عند الوقوف بالماوس على القوائم */
+        .info-list li {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-list li:hover {
+            transform: translateX(-15px);
+            background: rgba(212, 175, 55, 0.15);
+            border-right-width: 10px;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* تأثير عند الوقوف على الصورة */
+        .uniform-section img {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .uniform-section img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+            border-color: #fff;
+        }
+
+        body {
+            user-select: none; -webkit-user-select: none;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(-45deg, #050505, #111, #0a0a0a, #161616);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff; margin: 0; padding: 0; overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3; z-index: -1; pointer-events: none;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- شاشات التحميل والترحيب --- */
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); display: none; 
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; backdrop-filter: blur(15px);
+        }
+        .loader { position: relative; width: 54px; height: 54px; margin: 0 auto; }
+        .loader div { width: 8%; height: 24%; background: var(--primary-gold); position: absolute; left: 50%; top: 30%; opacity: 0; border-radius: 50px; animation: fade458 1s linear infinite; }
+        @keyframes fade458 { from { opacity: 1; } to { opacity: 0.25; } }
+        .loader .bar1 { transform: rotate(0deg) translate(0, -130%); animation-delay: 0s; }
+        .loader .bar2 { transform: rotate(30deg) translate(0, -130%); animation-delay: -1.1s; }
+        .loader .bar3 { transform: rotate(60deg) translate(0, -130%); animation-delay: -1s; }
+        .loader .bar4 { transform: rotate(90deg) translate(0, -130%); animation-delay: -0.9s; }
+        .loader .bar5 { transform: rotate(120deg) translate(0, -130%); animation-delay: -0.8s; }
+        .loader .bar6 { transform: rotate(150deg) translate(0, -130%); animation-delay: -0.7s; }
+        .loader .bar7 { transform: rotate(180deg) translate(0, -130%); animation-delay: -0.6s; }
+        .loader .bar8 { transform: rotate(210deg) translate(0, -130%); animation-delay: -0.5s; }
+        .loader .bar9 { transform: rotate(240deg) translate(0, -130%); animation-delay: -0.4s; }
+        .loader .bar10 { transform: rotate(270deg) translate(0, -130%); animation-delay: -0.3s; }
+        .loader .bar11 { transform: rotate(300deg) translate(0, -130%); animation-delay: -0.2s; }
+        .loader .bar12 { transform: rotate(330deg) translate(0, -130%); animation-delay: -0.1s; }
+
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 9999;
+        }
+
+        .welcome-box {
+            background: var(--card-bg); padding: 40px; border-radius: 20px;
+            border: 2px solid var(--primary-gold); text-align: center; max-width: 500px; width: 90%;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); backdrop-filter: blur(10px);
+        }
+        .welcome-box img { width: 150px; height: 150px; margin-bottom: 20px; object-fit: contain; }
+        .welcome-box h2 { color: var(--primary-gold); margin-bottom: 15px; }
+        .welcome-box p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; color: #ccc; }
+        .enter-btn { background: var(--primary-gold); color: #000; border: none; padding: 12px 40px; font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .enter-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--primary-gold); }
+
+        /* --- صفحة التفاصيل (المزيد) --- */
+        #details-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 5000; display: none;
+            flex-direction: column; align-items: center; overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .details-header { width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid #222; padding-bottom: 20px; }
+        .back-btn {
+            background: var(--accent); color: #fff; border: 1px solid var(--primary-gold);
+            padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; display: flex; align-items: center; gap: 10px;
+        }
+        .back-btn:hover { background: var(--primary-gold); color: #000; }
+        .details-logo { width: 80px; height: 80px; object-fit: contain; }
+        .details-content { max-width: 800px; width: 95%; text-align: center; padding: 20px; }
+        .details-title { color: var(--primary-gold); font-size: 2.5rem; margin-bottom: 20px; }
+        .details-text { font-size: 1.3rem; line-height: 2; color: #eee; text-align: right; }
+
+        .info-list { list-style: none; padding: 0; margin-bottom: 30px; text-align: right; }
+        .info-list li { background: rgba(255,255,255,0.05); padding: 15px; margin-bottom: 10px; border-radius: 10px; border-right: 5px solid; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+        .condition-item { border-right-color: var(--success-green); }
+        .note-item { border-right-color: var(--rare-red); }
+
+        /* --- الهيدر والنافيجيشن --- */
+        header { text-align: center; padding: 60px 20px; background: transparent; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+        header h1 { font-size: 3rem; color: var(--primary-gold); margin: 0; text-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+
+        nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 20px; position: sticky; top: 0; background: rgba(11, 11, 11, 0.85); z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+        nav button { background: var(--accent); color: white; border: 1px solid var(--primary-gold); padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.4s; }
+        nav button.active { background: var(--primary-gold); color: #000; transform: scale(1.1); box-shadow: 0 0 15px var(--primary-gold); }
+        nav button:hover:not(.active) { background: #333; transform: translateY(-3px); }
+
+        .container { width: 90%; max-width: 1200px; margin: 40px auto; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--card-bg); padding: 25px; border-radius: 20px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card:hover { border-color: var(--primary-gold); transform: translateY(-8px); background: rgba(30, 30, 30, 0.9); }
+        .card img { width: 100px; height: 100px; margin-bottom: 15px; object-fit: contain; align-self: center; }
+
+        .more-btn { margin-top: 15px; padding: 10px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--primary-gold); color: var(--primary-gold); border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .more-btn:hover { background: var(--primary-gold); color: #000; }
+
+        .video-link-btn { display: flex; align-items: center; justify-content: center; margin-top: 15px; height: 100px; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); border: 1px dashed #444; border-radius: 12px; text-decoration: none; color: var(--primary-gold); font-size: 1.1rem; font-weight: bold; transition: 0.3s; }
+        .video-link-btn:hover { border-color: var(--primary-gold); background: rgba(212, 175, 55, 0.1); }
+        .video-link-btn::before { content: '▶'; margin-left: 10px; }
+
+        .rule-box, .admin-box { background: var(--card-bg); padding: 20px; margin-bottom: 15px; border-radius: 5px; border-right: 5px solid; backdrop-filter: blur(5px); }
+        .rule-box { border-right-color: var(--primary-gold); }
+        .admin-box { border-right-color: var(--admin-blue); }
+
+        .rare-box, .admins-box { padding: 30px; margin: 40px 0 20px 0; border-radius: 10px; border-right: 8px solid; font-size: 1.7rem; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .rare-box { background: rgba(26, 26, 26, 0.9); border-right-color: var(--rare-red); color: var(--rare-red); }
+        .admins-box { background: rgba(10, 22, 36, 0.9); border-right-color: var(--admin-blue); color: var(--admin-blue); }
+
+        .discord-wrapper { position: fixed; top: 25px; left: 25px; z-index: 2000; }
+        .squircle-btn { width: 60px; height: 60px; background: linear-gradient(135deg, #5865F2, #353fb5); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.4s; clip-path: url(#squircleClip); text-decoration: none; }
+        .squircle-btn svg { width: 30px; fill: white; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="loading-overlay">
+        <div class="loader">
+            <div class="bar1"></div><div class="bar2"></div><div class="bar3"></div><div class="bar4"></div>
+            <div class="bar5"></div><div class="bar6"></div><div class="bar7"></div><div class="bar8"></div>
+            <div class="bar9"></div><div class="bar10"></div><div class="bar11"></div><div class="bar12"></div>
+        </div>
+        <p style="color: var(--primary-gold); margin-top: 20px; font-weight: bold;">جاري الدخول...</p>
+    </div>
+
+    <div id="splash-screen">
+        <div class="welcome-box animate__animated animate__zoomIn">
+            <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&" alt="لوجو المقاطعة">
+            <h2>حياك الله في مقاطعة الثرونز</h2>
+            <p>هنا لتعرف القوانين و القطاعات و الوظائف الخاصة بنا. نتمنى لك تجربة ممتعة داخل المقاطعة.</p>
+            <button class="enter-btn" onclick="enterSite()">دخول الموقع</button>
+        </div>
+    </div>
+
+    <div id="details-page" class="animate__animated">
+        <div class="details-header">
+            <button class="back-btn" onclick="closeDetails()">← رجوع للخلف</button>
+            <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&" class="details-logo">
+        </div>
+        <div id="details-dynamic-content" class="details-content">
+            <h1 id="details-title" class="details-title"></h1>
+            <hr style="border: none; border-top: 2px solid var(--primary-gold); width: 100px; margin: 0 auto 30px;">
+            <div id="details-text-container" class="details-text"></div>
+        </div>
+    </div>
+
+    <div class="discord-wrapper">
+        <a href="https://discord.gg/trz" target="_blank" class="squircle-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg>
+        </a>
+    </div>
+
+    <header>
+        <h1>مـقـاطـعـة ثــورنـز</h1>
+        <p>رول بلاي . رقابة و تفتيش . توزيعات</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('rooms')" id="btn-rooms">دليل المقاطعة</button>
+        <button onclick="showSection('rules')" id="btn-rules">القوانين</button>
+        <button onclick="showSection('admins')" id="btn-admins">مسؤولين المقاطعة</button>
+        <button onclick="showSection('store')" id="btn-store">المتجر</button>
+        <button onclick="showSection('sectors')" id="btn-sectors" class="active">القطاعات</button>
+        <button onclick="showSection('jobs')" id="btn-jobs">الوظائف</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="rooms" class="content-section animate__animated animate__fadeIn">
+            <div class="admins-box">أهــم الــرومــات</div>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>عرض الدبل</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250013184102490" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>التوظيف</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250095971274868" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>حالة السيرفر</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466249994418917426" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>الاقتراحات</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250056792539187" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>تشويقات السيرفر</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250004657213563" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>اخر الاخبار</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250001041854640" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>التصويت</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250025809219772" class="more-btn">دخول الروم</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467942021812588614/1467952977578033164/--.gif?ex=6982e9ff&is=6981987f&hm=98284ddb9691daaf165cb50cd94b02fa7b4f51fd68ce107ed60778f95ea56e1e&">
+                    <h3>فعاليات المدينة</h3>
+                    <a href="https://discord.com/channels/1156879405474402394/1466250008117641299" class="more-btn">دخول الروم</a> 
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div id="sectors" class="content-section active animate__animated animate__fadeIn">
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                        <h3>الأمن العام</h3>
+                        <p>هو قطاع ذو كيان هرمي مدرب تدريبا خاصا للمحافظة على الأمن وتطبيق الأنظمة والقواعد حسب دستور معين وفرضها على مناطق تم السيطرة عليها</p>
+                    </div>
+                    <div class="more-btn" onclick="openDetails('الأمن العام')">المزيد</div>
+                </div>
+                <div class="card">
+                    <div>
+                        <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                        <h3>الهلال الأحمر</h3>
+                        <p>تقديم الخدمات الطبية الإسعافية للمواطنين والمقيمين في مقاطعة ثرونز في الظروف العادية والكوارث، والإسهام في رفع مستوى الوعي الصحي للمواطنين كما تشارك في أعمال المساندة للقطاعات الاخرى في مهامهم</p>
+                    </div>
+                    <div class="more-btn" onclick="openDetails('الهلال الأحمر')">المزيد</div>
+                </div>
+                <div class="card">
+                    <div>
+                        <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                        <h3>حرس الحدود</h3>
+                        <p>يتولى قطاع حرس الحدود مسؤولية الحماية الكاملة لجميع المنشأت الحكومية وبما فيها تأمين الميناء البحري الرئيسي وتوسعاته والقضاء على المهربين والامساك بهم داخل الميناء ويحرص القطاع على تأمين الميناء والمنشأت الحكومية لمقاطقة ثرونز وهو قطاع يحمل كذلك مسؤولية المباشرة بالميناء صباحا و بمدينة لوس سانتوس مساء , وتعتبر احد انجازات هذا القطاع هو سرية الطوارئ الموكلة بحماية لوس والتابع لحرس الحدود</p>
+                    </div>
+                    <div class="more-btn" onclick="openDetails('حرس الحدود')">المزيد</div>
+                </div>
+                <div class="card">
+                    <div>
+                        <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                        <h3>كراج الميكانيك</h3>
+                        <p>يعتبر قطاع الميكانيك جزءًا لا يتجزاأ من مقاطعة ثرونز , حيث يخدم هذا القطاع عدة فئات تشمل المركبات الحكومية , مركبات المتجر , ومركبات المواطنين . اهدافنا :الجودة والكفاءة : تقديم خدمات ذات جودة عالية وكفاءة متناهية , مع التركيز على تلبية احتياجات العملاء في أسرع وقت ممكن.</p>
+                    </div>
+                    <div class="more-btn" onclick="openDetails('كراج الميكانيك')">المزيد</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="jobs" class="content-section animate__animated animate__fadeIn">
+            <div class="grid">
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                    <h3>شرح وظيفة الأقمشة</h3>
+                    <a href="https://www.youtube.com/watch?v=pgDecU_99m8" target="_blank" class="video-link-btn">مشاهدة الشرح</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                    <h3>شرح وظيفة الدواجن</h3>
+                    <a href="https://youtu.be/yGEoQnPsmwM" target="_blank" class="video-link-btn">مشاهدة الشرح</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                    <h3>شرح وظيفة الأخشاب</h3>
+                    <a href="https://youtu.be/MB4g5HQUqmc" target="_blank" class="video-link-btn">مشاهدة الشرح</a>
+                </div>
+                <div class="card">
+                    <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&">
+                    <h3>شرح وظيفة الحليب</h3>
+                    <a href="#" class="video-link-btn">قريباً..</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="rules" class="content-section animate__animated animate__fadeIn">
+
+<div class="rare-box">[المتجر] قوانين المتجر</div>
+
+<div class="rule-box">المتجر</div>
+
+<div class="rule-box">في حال تم حظرك من سيرفر مقاطعة ثرونز بعد الاستفادة من الخدمة، لا يحق لك المطالبة بأي مبالغ مدفوعة لأن الخدمة رقمية وغير قابلة للاسترجاع.</div>
+
+<div class="rule-box">يحق لإدارة مقاطعة ثرونز تصفير وحظر الحساب نهائيًا في حال مخالفة القوانين.</div>
+
+<div class="rule-box">يحق للعضو الاعتراض خلال مدة لا تتجاوز 7 أيام عمل عبر تذكرة في ديسكورد السيرفر.</div>
+
+<div class="rule-box">تلتزم الإدارة بتوضيح سبب الحظر نصيًا أو بصورة أو فيديو أو محادثة صوتية.</div>
+
+<div class="rule-box">بعد توضيح السبب خلال المدة المحددة يصبح القرار نهائيًا وملزمًا.</div>
+
+<div class="rule-box">المخالفات المتكررة أو التخريب أو مضايقة اللاعبين تؤدي إلى حظر وتصفير الحساب.</div>
+
+<div class="rule-box">تشمل المخالفات: السب، الشتم، التشهير، القذف، الإساءة، استغلال الثغرات، ومضايقة اللاعبين.</div>
+
+<div class="rare-box">مواد الغش</div>
+
+<div class="rule-box">بعد شراء تذكرة استعمال مواد غش لا يحق المطالبة بأي استرداد مالي.</div>
+
+<div class="rule-box">يتم تصفير الحساب بالكامل وسحب جميع الممتلكات داخل السيرفر والمتجر.</div>
+
+<div class="rule-box">لا يحق المطالبة بأي تعويض مادي داخل السيرفر.</div>
+
+<div class="rule-box">أي استفسار يتم فقط عبر تذكرة في ديسكورد السيرفر.</div>
+
+<div class="rare-box">استرجاع و استبدال</div>
+
+<div class="rule-box">لا يتم الاسترجاع أو الاستبدال إلا إذا كان المنتج مختلفًا عن الوصف أو يوجد خلل يمنع استخدامه.</div>
+
+<div class="rule-box">يجب تقديم دليل مصور خلال 7 أيام عمل عبر تذكرة ديسكورد.</div>
+
+<div class="rule-box">لا يتم الاستبدال بسبب تغيير الرأي أو الذوق طالما المنتج مطابق للوصف.</div>
+
+<div class="rare-box">مسؤوليات المتجر</div>
+
+<div class="rule-box">مسؤولية متجر مقاطعة ثرونز تنتهي بعد تسليم كود المنتج بشكل صحيح.</div>
+
+<div class="rule-box">العميل مسؤول عن إدخال رقم الجوال والإيميل الصحيح.</div>
+
+<div class="rule-box">المتجر غير مسؤول عن أي استخدام خاطئ للمنتج بعد الشراء.</div>
+
+<div class="rule-box">في حال الحاجة لإعادة الإرسال يتحمل العميل الرسوم الإضافية.</div>
+
+<div class="rule-box">أي استفسار يتم حصريًا عبر تذكرة في ديسكورد السيرفر.</div>
+
+<div class="rare-box">الطلبات و الدفع</div>
+
+<div class="rule-box">لا يمكن إلغاء الطلب بعد تأكيده والدفع إلا في حالات استثنائية.</div>
+
+<div class="rule-box">الدفع يتم عبر وسائل إلكترونية آمنة ولا يتم حفظ بيانات بنكية.</div>
+
+<div class="rule-box">يحق للمتجر رفض أو إلغاء أي طلب لأي سبب.</div>
+
+<!-- ================= الخصوصية ================= -->
+<div class="rare-box">الخصوصية</div>
+
+<div class="rule-box">يلتزم المتجر بعدم مشاركة أو بيع بيانات العملاء.</div>
+<div class="rule-box">جميع التصاميم والمنتجات ملكية خاصة لمتجر مقاطعة ثرونز.</div>
+<div class="rule-box">يحق للمتجر حذف أو تعديل أي تعليق مسيء أو مضلل.</div>
+<div class="rule-box">يحق للمتجر حظر الحسابات المسيئة أو المزعجة.</div>
+
+
+<!-- ================= الشكاوى ================= -->
+<div class="rare-box">الشكاوى</div>
+
+<div class="rule-box">تُستقبل الشكاوى خلال 7 أيام عمل مع تقديم الأدلة.</div>
+<div class="rule-box">بعد انقضاء المدة لا يمكن النظر في الشكوى.</div>
+
+
+<!-- ================= تنويه المنتجات ================= -->
+<div class="rare-box">تنويه المنتجات</div>
+
+<div class="rule-box">المنتجات رقمية ترفيهية خيالية ولا تمثل الواقع.</div>
+<div class="rule-box">يمنع استخدام المنتجات لأغراض تجارية أو سياسية.</div>
+<div class="rule-box">المتجر لا يقدم أي ضمانات فنية أو قانونية.</div>
+<div class="rule-box">بإتمام الشراء يقر العميل أن المنتج غير تابع لأي علامة تجارية.</div>
+
+
+<!-- ================= قوانين المقاطعة ================= -->
+<div class="rare-box">قوانين المقاطعة</div>
+
+<div class="rule-box">يمنع الإساءة للإدارة أو التشكيك بعملها.</div>
+<div class="rule-box">يجب اختيار اسم عربي واقعي مطابق للجنس الحقيقي.</div>
+<div class="rule-box">يمنع الستريم سنايب أو مضايقة الفتيات.</div>
+<div class="rule-box">يمنع استخدام الثغرات البرمجية وعقوبتها تصفير الحساب.</div>
+<div class="rule-box">جميع المستشفيات والكراجات والمعارض مناطق آمنة.</div>
+<div class="rule-box">يمنع الغش بجميع أشكاله والعقوبة حظر نهائي.</div>
+<div class="rule-box">يجب تشغيل التصوير طوال فترة التواجد.</div>
+
+
+<!-- ================= التنويهات العامة ================= -->
+<div class="rare-box">التنويهات العامة</div>
+
+<div class="rule-box">ربط حسابك بأي حساب آخر مسؤوليتك الشخصية.</div>
+<div class="rule-box">يمنع بيع أي شيء داخل المقاطعة مقابل أموال حقيقية.</div>
+<div class="rule-box">التلاعب في تكتات التعويض يعرضك للمحاسبة.</div>
+<div class="rule-box">عدم تسديد الغرامات يعرضك للمحاسبة.</div>
+
+
+<!-- ================= قوانين التهريب ================= -->
+<div class="rare-box">قوانين التهريب</div>
+
+<div class="rule-box">يسمح بالتهريب عبر المركبة أو القارب أو الهليكوبتر.</div>
+<div class="rule-box">يمنع قتل وحدات التفتيش داخل الميناء.</div>
+<div class="rule-box">في حال استحالة الهروب يسمح بتسليم النفس.</div>
+<div class="rule-box">يمنع التهريب أثناء وقت الراحة.</div>
+
+
+<!-- ================= قوانين الإجرام ================= -->
+<div class="rare-box">قوانين الإجرام</div>
+
+<div class="rule-box">الحد الأقصى للإجرام هو 7.</div>
+<div class="rule-box">يمنع الخروج من السيرفر أثناء السيناريو.</div>
+<div class="rule-box">يمنع القتل بدون تهديد أو هدف واضح.</div>
+<div class="rule-box">يمنع الإجرام في جزيرة فرسان.</div>
+
+
+<!-- ================= قوانين المشاركة ================= -->
+<div class="rare-box">قوانين المشاركة</div>
+
+<div class="rule-box">يمنع نشر محتوى مخل بالآداب.</div>
+<div class="rule-box">يمنع نشر محتوى خارج مقاطعة ثرونز.</div>
+<div class="rule-box">روم المشاركة مخصص لإبراز جمال المقاطعة فقط.</div>
+
+
+<!-- ================= قوانين الميناء ================= -->
+<div class="rare-box">قوانين الميناء</div>
+
+<div class="rule-box">يجب الالتزام بمسافة آمنة بين المركبات.</div>
+<div class="rule-box">يمنع الدخول بعكس السير من بوابة الخروج.</div>
+<div class="rule-box">يجب تنفيذ أوامر رجال الأمن دون نقاش.</div>
+
+
+<!-- ================= قوانين صانع المحتوى ================= -->
+<div class="rare-box">قوانين صانع المحتوى</div>
+
+<div class="rule-box">يمنع الإساءة للإدارة أثناء البث.</div>
+<div class="rule-box">يجب أن يحتوي عنوان البث على اسم مقاطعة ثرونز.</div>
+<div class="rule-box">عدم الالتزام يؤدي لسحب رتبة صانع محتوى.</div>
+
+
+<!-- ================= قوانين الديسكورد ================= -->
+<div class="rare-box">قوانين الديسكورد</div>
+
+<div class="rule-box">يمنع نشر روابط أو ترويج سيرفرات أخرى.</div>
+<div class="rule-box">يمنع انتحال الشخصيات الإدارية.</div>
+<div class="rule-box">الاحترام واجب على جميع الأعضاء.</div>
+
+
+<!-- ================= اللاعب المعتمد ================= -->
+<div class="rare-box">اللاعب المعتمد</div>
+
+<div class="rule-box">يشترط السمعة الطيبة وعدم وجود مخالفات.</div>
+<div class="rule-box">الحد الأدنى للعمر 18 سنة.</div>
+<div class="rule-box">يمنع الجمع بين الاعتماد في مقاطعات أخرى.</div>
+
+
+        </div>
+
+
+        <div id="admins" class="content-section animate__animated animate__fadeIn">
+            <div class="admins-box">مــســؤولــيــن الــســيــرفــر</div> 
+            <div class="admin-box">A-01 - نــايــف الــشــهــرانــي</div>
+            <div class="admin-box">A-02 - مــاجــد الــعــســيــري</div>
+            <div class="admin-box">A-03 - ابــو ابــراهــيــم</div>
+
+            <div class="admins-box">مــبــرمــجــيــن الــســيــرفــر</div> 
+            <div class="admin-box">مــاجــد الــعــســيــري</div>
+            <div class="admin-box">ابــو ابــراهــيــم</div>
+            <div class="admin-box">راشــد الــعــنــزي</div>
+        </div>
+
+        <div id="store" class="content-section animate__animated animate__fadeIn">
+            <div class="grid" style="grid-template-columns: 1fr; max-width: 900px; margin: 0 auto;">
+                <div class="card" style="padding: 50px; margin-bottom: 20px;">
+                    <img src="https://cdn.discordapp.com/attachments/1467951322237239418/1467951424326598771/--.gif?ex=69823fcc&is=6980ee4c&hm=173bd0fe0b0b232d292a2d15d332318c7f036bdd82e9be73806a23231b0cfbe2&" style="width: 150px; height: 150px;">
+                    <h2 style="color: var(--primary-gold); margin: 20px 0;">متجر مقاطعة ثرونز الرسمي</h2>
+                    <p style="color: #ccc; font-size: 1.2rem; margin-bottom: 30px;">احصل على باقاتك ومميزاتك الآن ودعم السيرفر من خلال المتجر</p>
+                    <a href="https://salla.sa/mtgr-awk" target="_blank" class="video-link-btn" style="height: 120px; font-size: 1.6rem; border-style: solid;">التوجه للمتجر</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px 20px; color: #666; font-size: 0.9rem; border-top: 1px solid #222; margin-top: 50px;">
+        <p>© 2026 جميع الحقوق محفوظة لـ <span style="color: var(--rare-red); font-weight: bold;">GodZilla</span></p>
+        <p>© 2026 تم صنع هذا الموقع لمقاطعة <span style="color: var(--primary-gold); font-weight: bold;">ثــورنـز</span></p>
+    </footer>
+
+    <script>
+        function enterSite() {
+            const loading = document.getElementById('loading-overlay');
+            const splash = document.getElementById('splash-screen');
+            loading.style.display = 'flex';
+            setTimeout(() => {
+                loading.style.display = 'none';
+                splash.style.display = 'none';
+            }, 1500); 
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            const target = document.getElementById(id);
+            if(target) {
+                target.classList.add('active');
+                document.getElementById('btn-' + id).classList.add('active');
+            }
+        }
+
+        function openDetails(title) {
+            const detailsPage = document.getElementById('details-page');
+            const container = document.getElementById('details-text-container');
+            document.getElementById('details-title').innerText = title;
+
+            let conditions = '';
+            let notes = '';
+            let uniformImg = ''; 
+            const currentTitle = title.trim();
+
+            if (currentTitle === 'الهلال الأحمر') {
+                conditions = `<li class="condition-item"> مستوى خبرة أعلى من 15</li><li class="condition-item"> الرسوم: المركبة 100 ألف ، رسوم التأمين 100 ألف</li><li class="condition-item"> توفر راديو قبل الحضور</li><li class="condition-item"> يكون عمر المتقدم 18 فما فوق</li><li class="condition-item"> مرور 30 يوم على دخول ديسكورد المقاطعة</li>`;
+                notes = `<li class="note-item"> الحضور للشرح النظري والتدريب الميداني إلزامي</li><li class="note-item"> الالتزام باللباس المعتمد</li><li class="note-item"> دفع كامل المخالفات وعدم وجود سجل سلبي</li>`;
+                uniformImg = 'https://cdn.discordapp.com/attachments/1465837601444597831/1467990075684946002/4349715cb992f3df.png?ex=69830c8b&is=6981bb0b&hm=469853031b660751d2183234bcbbb66e02237848b4056a4f8113e03f9c6a5b76&'; 
+            } 
+            else if (currentTitle === 'الأمن العام') {
+                conditions = `<li class="condition-item">مستوى الخبرة ("15")</li><li class="condition-item">رسوم المركبة (150k)</li><li class="condition-item">توفر راديو قبل الحضور</li><li class="condition-item">رسوم التوظيف (150k)</li><li class="condition-item">عمر المتقدم من (17) وما فوق</li>`;
+                notes = `<li class="note-item">حضور الشرح النظري والتدريب الميداني لإستكمال التوظيف</li><li class="note-item">يمنع الوشوم ويجب حلاقة الشعر صفر</li><li class="note-item">يجب ألا يكون لك منع توظيف أو منع نهائي من ("الأمن العام")</li>`;
+                uniformImg = 'https://cdn.discordapp.com/attachments/1465837601444597831/1467990120597819515/image.png?ex=69830c96&is=6981bb16&hm=2c7aca0fdf76af627a42adb071fa9092db3322e3cb3fffcdc3af1844d4b7cb3e&';
+            }
+            else if (currentTitle === 'حرس الحدود') {
+                conditions = `<li class="condition-item"> مستوى الخبرة (15) و فوق </li><li class="condition-item"> رسوم المركبة (150) ألف </li><li class="condition-item"> رسوم التوظيف (150)الف</li><li class="condition-item"> يكون عمر المتقدم (17) فما فوق</li><li class="condition-item"> توفر راديو قبل حضور التوظيف</li>`;
+                notes = `<li class="note-item"> حضور الشرح النظري و التدريب الميداني الذامي لأستكمال التوظيف</li><li class="note-item"> يمنع الوشوم و يجب حلاقه الشعر صفر</li><li class="note-item">يجب ان لا يكون لك منع توظيف او منع نهائي من ("حرس الحدود")</li><li class="note-item"> دفع كامل المخالفات وخلو سجلك منها</li>`;
+                uniformImg = 'https://cdn.discordapp.com/attachments/1465837601444597831/1467990076117094694/528d8aef2852da89.png?ex=69830c8c&is=6981bb0c&hm=f4f5d8585234bbcad29e5d6f45bf8d279f79f5572c4d29746afecf7bac2b2d69&'; 
+            } 
+            else if (currentTitle === 'كراج الميكانيك') {
+                conditions = `<li class="condition-item">معرفة تامة بأنواع قطع الغيار والتعديلات</li><li class="condition-item">التواجد المستمر في الكراج لخدمة المواطنين</li><li class="condition-item">الأمانة في التعامل مع ممتلكات الآخرين</li>`;
+                notes = `<li class="note-item">يمنع التعديل العشوائي للسيارات الحكومية</li><li class="note-item">الحفاظ على نظافة وترتيب منطقة العمل</li>`;
+                uniformImg = 'https://cdn.discordapp.com/attachments/1465837601444597831/1467990076515422229/d515d5df382d456b.png?ex=69830c8c&is=6981bb0c&hm=03ff596bd99b6af8eefeae765d8d7fb46b3b34a7f16148c958077abad3774259&';
+            }
+
+            let fullContent = `
+                <div class="animate__animated animate__fadeInRight" style="animation-delay: 0.1s;">
+                    <h2 style="color: var(--success-green); border-bottom: 1px solid #2ecc71; padding-bottom: 10px;">📋 شروط التوظيف</h2>
+                    <ul class="info-list">${conditions}</ul>
+                </div>
+                <div class="animate__animated animate__fadeInRight" style="animation-delay: 0.3s;">
+                    <h2 style="color: var(--rare-red); border-bottom: 1px solid #ff3333; padding-bottom: 10px; margin-top: 30px;">⚠️ الملاحظات</h2>
+                    <ul class="info-list">${notes}</ul>
+                </div>
+                <div class="uniform-section animate__animated animate__zoomIn" style="animation-delay: 0.5s;">
+                    <h2 style="color: var(--primary-gold); border-bottom: 1px solid var(--primary-gold); padding-bottom: 10px; margin-top: 30px;"> الزي الرسمي للتقديم</h2>
+                    <img src="${uniformImg}" alt="الزي الرسمي" style="width: 1000px; max-width: 95%; height: auto; border-radius: 12px; border: 2px solid var(--primary-gold); margin-top: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+                </div>`;
+
+            container.innerHTML = fullContent;
+            detailsPage.style.display = 'flex';
+            detailsPage.classList.remove('animate__fadeOutDown');
+            detailsPage.classList.add('animate__fadeInUp');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeDetails() {
+            const detailsPage = document.getElementById('details-page');
+            detailsPage.classList.remove('animate__fadeInUp' );
+            detailsPage.classList.add('animate__fadeOutDown');
+            setTimeout(() => {
+                detailsPage.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 500);
+        }
+    </script>
+
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <clipPath id="squircleClip" clipPathUnits="objectBoundingBox">
+                <path d="M 0,0.5 C 0,0 0,0 0.5,0 S 1,0 1,0.5 1,1 0.5,1 0,1 0,0.5"></path>
+            </clipPath>
+        </defs>
+    </svg>
+
+</body>
+</html>
